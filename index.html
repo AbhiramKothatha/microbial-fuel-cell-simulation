@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Microbial Fuel Cell</title>
+<meta name="claude:search" content="Interactive microbial fuel cell (MFC) presentation. A home slide introduces how bacteria turn waste into electricity, then an immersive cell shows free-swimming Shewanella-style bacteria in the anode, a glowing lamp, live voltage, current and power readouts, and example cells such as wastewater treatment. Dark scientific design.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#050912;--p:rgba(255,255,255,.035);--bd:rgba(148,163,184,.18);--tx:#e2e8f0;--mu:#94a3b8;--cy:#22d3ee;--gr:#4ade80;--am:#fbbf24;--vi:#a78bfa;--fd:"Fraunces",Georgia,serif;--fb:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--fm:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{background:radial-gradient(1100px 650px at 15% -10%,#0a2f3d,transparent),radial-gradient(900px 500px at 100% 5%,#17133f,transparent),var(--bg);color:var(--tx);font:15px/1.55 var(--fb);overflow:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:40;background:rgba(5,9,18,.9);backdrop-filter:blur(12px)}
+button{font:inherit;border:0;cursor:pointer;color:#fff;background:#0e7490;border-radius:10px;padding:9px 16px;transition:background .2s,transform .2s,box-shadow .2s}
+button:hover{background:#0891b2}button:disabled{opacity:.35;cursor:default}
+.gh{background:rgba(255,255,255,.05);border:1px solid var(--bd);color:var(--tx)}.gh:hover{background:rgba(255,255,255,.1)}
+:focus-visible{outline:2px solid var(--cy);outline-offset:2px}
+.deck{position:fixed;inset:0}
+.slide{position:absolute;inset:0;overflow:auto;padding:calc(26px + env(safe-area-inset-top,0px)) 32px calc(86px + env(safe-area-inset-bottom,0px));opacity:0;visibility:hidden;transform:translateX(60px);transition:opacity .6s,transform .8s cubic-bezier(.2,.8,.2,1),visibility 0s .8s}
+.slide.past{transform:translateX(-60px)}.slide.on{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+#bgc{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.home{position:relative;z-index:1;min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.home h1{font:600 clamp(38px,8.4vw,112px)/1 var(--fd);letter-spacing:.07em;text-transform:uppercase;margin:0 0 22px;background:linear-gradient(180deg,#f0fdff,#67e8f9 55%,#22d3ee);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 28px rgba(34,211,238,.3))}
+.home p{max-width:64ch;color:#b6c4d8;font-size:clamp(15px,1.5vw,18px);margin:0 0 12px}.home p.q{color:var(--mu);font-size:clamp(14px,1.3vw,16px)}
+.nmb{margin:22px 0 16px}.nmb input{width:min(320px,80vw);padding:13px 20px;border-radius:30px;border:1px solid var(--bd);background:rgba(15,23,42,.75);color:var(--tx);font:inherit;text-align:center}
+.nmb input:focus{outline:none;border-color:var(--cy);box-shadow:0 0 22px -6px var(--cy)}
+.cta{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}.cta .go{padding:13px 40px;border-radius:30px;font-weight:600;font-size:16px;background:linear-gradient(180deg,#06b6d4,#0e7490);box-shadow:0 0 30px -6px #22d3ee}.cta .go:hover{transform:translateY(-2px)}.cta .gh{border-radius:30px;padding:13px 24px}
+.s2{display:grid;grid-template-columns:1.6fr 1fr;gap:34px;align-items:center;min-height:100%;max-width:1400px;margin:0 auto}
+@media(max-width:960px){.s2{grid-template-columns:1fr}}
+h2{font:600 clamp(22px,2.4vw,30px)/1.2 var(--fd);margin:0 0 4px}.hint{color:var(--mu);margin:0 0 10px}
+.cellwrap{position:relative;max-width:920px;border-radius:20px}
+svg{width:100%;height:auto;display:block}
+#ac{position:absolute;left:8.68%;top:40.4%;width:28.4%;height:48.5%;pointer-events:none}
+.part{cursor:pointer;transition:filter .25s}.part:hover,.part:focus-visible{filter:drop-shadow(0 0 9px #22d3ee)}
+.t{fill:#cbd5e1;font-size:14px}
+.o2{animation:rise 3.4s linear infinite}@keyframes rise{from{transform:translateY(0);opacity:.85}to{transform:translateY(-120px);opacity:0}}
+.rc2{display:flex;flex-direction:column;gap:30px}
+.rd{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.rc{padding:18px 20px;border:1px solid var(--bd);border-radius:16px;background:var(--p)}
+.rc b{display:block;font:500 clamp(28px,3.3vw,46px)/1.1 var(--fm)}.rc span{color:var(--mu);font-size:13.5px}
+.rc:nth-child(1) b{color:var(--cy)}.rc:nth-child(2) b{color:var(--gr)}.rc:nth-child(3) b{color:var(--am)}.rc:nth-child(4) b{color:var(--vi)}
+.pz{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.pz button{text-align:left;padding:16px 18px;background:var(--p);border:1px solid var(--bd);color:var(--tx);border-radius:14px}.pz button:hover{background:rgba(255,255,255,.08)}
+.pz button.on{border-color:var(--cy);box-shadow:0 0 22px -8px var(--cy)}.pz b{display:block;font-weight:600}.pz small{color:var(--mu);font-size:12.5px;line-height:1.4;display:block;margin-top:2px}
+.nav{position:fixed;left:0;right:0;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:30;display:flex;justify-content:center;align-items:center;gap:16px;pointer-events:none}.nav>*{pointer-events:auto}
+#dots{display:flex;gap:10px}#dots button{width:10px;height:10px;padding:0;border-radius:50%;background:#334155}#dots button[aria-current=true]{background:var(--cy);box-shadow:0 0 12px var(--cy);width:28px;border-radius:6px}
+.nav .gh{width:42px;height:42px;padding:0;border-radius:50%;font-size:22px;line-height:1}
+.hl{outline:2px solid var(--cy);box-shadow:0 0 0 8px rgba(34,211,238,.14)}
+.tour{position:fixed;left:50%;bottom:calc(74px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:45;width:min(580px,calc(100% - 24px));background:#0a1424;border:1px solid var(--cy);border-radius:14px;padding:14px;box-shadow:0 10px 40px #000}
+.tour[hidden]{display:none}.tour p{margin:0 0 10px}.tour div{display:flex;gap:8px;align-items:center}.tour span{margin-right:auto;color:var(--mu);font-size:13px}
+.hd{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.xv{position:fixed;inset:0;z-index:50;background:rgba(3,6,12,.94);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;padding:calc(12px + env(safe-area-inset-top,0px)) 12px calc(12px + env(safe-area-inset-bottom,0px));transition:opacity .5s}
+.xv[hidden]{display:none}.xv.fade{opacity:0}
+.xi{width:min(1240px,100%);max-height:100%;overflow:auto;padding:18px;border:1px solid var(--bd);border-radius:20px;background:#09101f}
+.xh{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}.xh b{font:600 24px var(--fd)}.xh div{display:flex;gap:8px}
+.xb{display:grid;grid-template-columns:1fr 330px;gap:18px;align-items:center}@media(max-width:800px){.xb{grid-template-columns:1fr}}
+.xs{position:relative;height:min(62vh,580px);border-radius:14px;background:radial-gradient(520px 320px at 50% 40%,#10294a,#07101e)}
+.xs canvas{width:100%;height:100%;display:block;touch-action:none;cursor:grab}.xs canvas.zin{animation:zi .9s cubic-bezier(.2,.8,.2,1)}
+@keyframes zi{from{transform:scale(.5);opacity:0}to{transform:none;opacity:1}}
+#xl{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}#nl{position:absolute;inset:0;pointer-events:none}
+.nl{position:absolute;transform:translate(-50%,-150%);font-size:12px;background:rgba(10,20,36,.88);border:1px solid var(--cy);padding:3px 8px;border-radius:8px;white-space:nowrap}
+.xk{display:flex;flex-direction:column;gap:12px;justify-content:center}.xk[hidden]{display:none}
+.kc{background:rgba(255,255,255,.05);border:1px solid var(--bd);border-radius:12px;padding:10px 14px;opacity:0;transform:translateX(24px);transition:opacity .5s,transform .6s}.kc.on{opacity:1;transform:none}
+.kc h4{margin:0 0 3px;font:600 15px var(--fd)}.kc p{margin:0;color:var(--mu);font-size:12.5px;line-height:1.45}
+.jv[hidden]{display:none}#jc{max-width:680px;margin:12px auto;color:var(--mu);text-align:center}.jn{display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap}
+.xi .hint{text-align:center;margin:10px 0 0;font-size:13px;color:var(--mu)}
+.part.flash{animation:pf 1.4s}@keyframes pf{0%,100%{filter:none}30%{filter:drop-shadow(0 0 18px #22d3ee) brightness(1.6)}}
+.seg{display:inline-flex;padding:4px;border:1px solid var(--bd);border-radius:12px;background:rgba(15,23,42,.7)}
+.seg button{background:transparent;color:var(--mu);padding:8px 18px;border-radius:9px;font-weight:500}
+.seg button[aria-pressed=true]{background:linear-gradient(180deg,#0e7490,#155e75);color:#fff;box-shadow:0 0 18px -4px #22d3ee}
+.chips{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:8px;color:var(--mu);font-size:13.5px}.chips b{color:var(--tx);font-family:var(--fm);font-weight:500}
+.why{margin-top:12px;padding:10px 12px;border-left:3px solid var(--cy);background:rgba(34,211,238,.06);border-radius:0 10px 10px 0;font-size:14px}
+fieldset{border:1px solid var(--bd);border-radius:12px;margin:0 0 12px;padding:6px 14px 12px;min-width:0}legend{font:600 15px var(--fd);padding:0 6px}
+.ctl{display:flex;flex-direction:column;gap:2px;margin-top:8px}.ctl label{display:flex;justify-content:space-between;font-size:14px}.ctl label span{color:var(--cy);font-family:var(--fm)}
+input[type=range]{-webkit-appearance:none;appearance:none;height:22px;background:transparent;width:100%;margin:0}
+input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:linear-gradient(90deg,var(--cy) var(--pct,50%),#1e293b var(--pct,50%))}
+input[type=range]::-moz-range-track{height:4px;border-radius:2px;background:#1e293b}input[type=range]::-moz-range-progress{height:4px;border-radius:2px;background:var(--cy)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:#e0faff;border:2px solid var(--cy);margin-top:-6px;box-shadow:0 0 10px rgba(34,211,238,.6)}
+input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:#e0faff;border:2px solid var(--cy)}
+select{background:#0f172a;color:var(--tx);border:1px solid var(--bd);border-radius:8px;padding:8px;font:inherit}
+.sp{display:grid;grid-template-rows:0fr;transition:grid-template-rows .55s ease;margin-bottom:20px}body.sci .sp{grid-template-rows:1fr}.sp>div{overflow:hidden;min-height:0}
+.spi{display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:16px;padding-top:2px}@media(max-width:1000px){.spi{grid-template-columns:1fr}}
+.lb{display:flex;height:30px;border-radius:8px;overflow:hidden;margin:12px 0 8px;background:#0f172a}.lb i{display:block;transition:width .4s}
+.lg{display:grid;gap:5px;font-size:13.5px;color:var(--mu)}.lg span{display:flex;justify-content:space-between;gap:8px}.lg u{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:8px;text-decoration:none}.lg b{font:500 13px var(--fm);color:var(--tx)}
+.eqr{padding:9px 0;border-top:1px solid var(--bd)}.eqr:first-child{border-top:0}.eqr span{display:block;color:var(--mu);font-size:12.5px}.eqr em{display:block;font:600 16px var(--fd)}.eqr code{display:block;font:500 12.5px/1.5 var(--fm);color:#a5f3fc;overflow-wrap:anywhere}
+.ref{font-size:13.5px;color:var(--mu);padding-left:18px;margin:8px 0 0}.ref li{margin-bottom:6px}
+.card{background:var(--p);border:1px solid var(--bd);border-radius:16px;padding:16px;position:relative}
+.s3,.s4{max-width:1400px;margin:0 auto;display:flex;flex-direction:column;gap:18px}.t3{display:grid;grid-template-columns:1fr 1.25fr;gap:18px;align-items:start}@media(max-width:960px){.t3{grid-template-columns:1fr}}
+#mc{position:absolute;left:7.89%;top:38.46%;width:28.42%;height:48.46%;pointer-events:none}
+.mr{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:10px;color:var(--mu);font-size:13px}.mr b{color:var(--tx);font:500 20px var(--fm)}
+#cv3{width:100%;height:310px;display:block;touch-action:pan-y}.row3{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}.cgrid fieldset{margin:0}
+.s4 h2{font-size:clamp(26px,3vw,38px)}.g2{display:grid;grid-template-columns:1fr 1fr;gap:22px}@media(max-width:900px){.g2{grid-template-columns:1fr}}
+.s4 h3{font:600 18px var(--fd);margin:0 0 10px;color:#a5f3fc}.kg{display:grid;gap:10px}
+.k4{background:var(--p);border:1px solid var(--bd);border-radius:14px;padding:12px 14px}.k4 b{display:block;font:600 15px var(--fd);margin-bottom:2px}.k4 span{color:var(--mu);font-size:13.5px;line-height:1.5}
+.src{margin:0;padding-left:20px;color:#b6c4d8;font-size:13.5px}.src li{margin-bottom:6px}
+@media(prefers-reduced-motion:reduce){.o2,.zin{animation:none}.slide{transition:none}}
+</style></head><body>
+<div class="deck">
+<section class="slide on" id="s1"><canvas id="bgc"></canvas><div class="home">
+<h1>Microbial Fuel Cell</h1>
+<p>A microbial fuel cell turns waste into electricity. Bacteria digest organic matter, such as the acids and sugars in wastewater, and release electrons that travel through a circuit to do useful work.</p>
+<p class="q">Bacteria eat waste and hand their electrons to an electrode. Change the conditions, watch the lamp, and split the cell open to see how it works.</p>
+<label class="nmb"><input id="nm" maxlength="24" placeholder="Enter your name" aria-label="Your name" autocomplete="given-name"></label>
+<div class="cta"><button class="go" id="st">Start</button></div><p class="q" style="font-size:13px;margin-top:14px">Your name personalises the quick tour on the next slide.</p></div></section>
+<section class="slide" id="s2"><div class="s2"><div><div class="hd"><h2>Inside the cell</h2><button class="gh" id="tg">Quick tour</button></div><p class="hint">Click the anode, membrane, cathode or circuit to split it open. Swimming rods are free-swimming (planktonic) cells; cells lying on the electrode are the attached biofilm. All illustrations are schematic and not drawn to scale.</p>
+<div class="cellwrap" id="cw"><svg id="sv" viewBox="0 0 760 520" role="img" aria-label="Microbial fuel cell in three dimensions: anode chamber with swimming bacteria, membrane, cathode chamber and a lamp in the circuit">
+<defs><path id="wp" d="M293 190V70H581V190"/><linearGradient id="lq" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22c55e" stop-opacity=".16"/><stop offset="1" stop-color="#15803d" stop-opacity=".42"/></linearGradient>
+<linearGradient id="lc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#38bdf8" stop-opacity=".14"/><stop offset="1" stop-color="#0369a1" stop-opacity=".42"/></linearGradient>
+<linearGradient id="gm" x1="0" x2="1"><stop offset="0" stop-color="#6d28d9"/><stop offset="1" stop-color="#c4b5fd"/></linearGradient>
+<linearGradient id="gel" x1="0" x2="1"><stop offset="0" stop-color="#cbd5e1"/><stop offset="1" stop-color="#64748b"/></linearGradient>
+<radialGradient id="gb"><stop offset="0" stop-color="#fde68a"/><stop offset="1" stop-color="#f59e0b" stop-opacity="0"/></radialGradient>
+<filter id="gl" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+<ellipse cx="343" cy="486" rx="320" ry="13" fill="rgba(0,0,0,.45)"/>
+<g class="part" data-p="anode" tabindex="0" role="button" aria-label="Open the anode chamber">
+<polygon points="60,170 86,148 346,148 320,170" fill="rgba(255,255,255,.13)" stroke="rgba(255,255,255,.3)"/>
+<rect x="60" y="170" width="260" height="300" rx="3" fill="rgba(20,83,45,.15)" stroke="rgba(255,255,255,.38)" stroke-width="2"/>
+<rect x="64" y="205" width="252" height="261" fill="url(#lq)"/><path d="M64 205H316" stroke="rgba(187,247,208,.55)" stroke-width="2"/><path d="M74 184V458" stroke="rgba(255,255,255,.13)" stroke-width="5" stroke-linecap="round"/>
+<rect x="286" y="190" width="14" height="262" rx="3" fill="url(#gel)" filter="url(#gl)"/><rect id="bf" x="278" y="205" width="8" height="247" rx="4" fill="#4ade80"/>
+<text class="t" x="60" y="134">Anode (−)</text></g>
+<g class="part" data-p="mem" tabindex="0" role="button" aria-label="Open the membrane"><polygon points="320,170 346,148 366,148 340,170" fill="rgba(196,181,253,.3)"/><rect x="320" y="170" width="20" height="300" fill="url(#gm)" opacity=".9"/><text class="t" x="330" y="504" text-anchor="middle">Membrane</text></g>
+<g class="part" data-p="cat" tabindex="0" role="button" aria-label="Open the cathode chamber">
+<polygon points="340,170 366,148 626,148 600,170" fill="rgba(255,255,255,.13)" stroke="rgba(255,255,255,.3)"/>
+<polygon points="600,170 626,148 626,448 600,470" fill="rgba(255,255,255,.07)" stroke="rgba(255,255,255,.25)"/>
+<rect x="340" y="170" width="260" height="300" rx="3" fill="rgba(3,105,161,.13)" stroke="rgba(255,255,255,.38)" stroke-width="2"/>
+<rect x="344" y="205" width="252" height="261" fill="url(#lc)"/><path d="M344 205H596" stroke="rgba(186,230,253,.55)" stroke-width="2"/><path d="M354 184V458" stroke="rgba(255,255,255,.13)" stroke-width="5" stroke-linecap="round"/>
+<rect x="572" y="190" width="14" height="262" rx="3" fill="url(#gel)" filter="url(#gl)"/><rect x="564" y="205" width="8" height="247" rx="4" fill="#f59e0b" opacity=".8"/><g id="ob"></g>
+<text class="t" x="340" y="134">Cathode (+)</text></g>
+<g class="part" data-p="circ" tabindex="0" role="button" aria-label="Open the external circuit">
+<use href="#wp" fill="none" stroke="#f59e0b" stroke-width="4" filter="url(#gl)"/><use href="#wp" fill="none" stroke="transparent" stroke-width="26" pointer-events="stroke"/>
+<circle id="bg" cx="437" cy="70" r="62" fill="url(#gb)" opacity="0"/><circle cx="437" cy="70" r="27" fill="#0b1220" stroke="#64748b" stroke-width="3"/>
+<g id="bu" opacity=".12"><circle cx="437" cy="70" r="21" fill="#fde047" filter="url(#gl)"/></g><path d="M426 78l5-12 6 12 6-12 5 12" fill="none" stroke="#fff7ed" stroke-width="2"/>
+<text class="t" x="437" y="28" text-anchor="middle">Lamp load</text></g>
+
+<g id="el"></g><g id="pr"></g></svg>
+<canvas id="ac"></canvas></div></div>
+<div class="rc2"><div><h2>Live output</h2><div class="rd" id="rd"><div class="rc"><b id="v">0</b><span>Voltage (V)</span></div><div class="rc"><b id="i">0</b><span>Current (mA)</span></div><div class="rc"><b id="p">0</b><span>Power (mW)</span></div><div class="rc"><b id="pd">0</b><span>Power density (W/m²)</span></div></div></div>
+<div><h2>Example cells</h2><div class="pz" id="pz"></div></div></div></div></section>
+<section class="slide" id="s3"><div class="s3"><div class="t3">
+<div class="card"><h2>Cell schematic</h2><p class="hint">Click any part to split it open. Illustrations are schematic and not drawn to scale.</p><div class="cellwrap" id="mini"><svg id='msvg' viewBox='0 0 760 520' role='img' aria-label='Schematic of the cell showing the reactions, electron and proton flow and a voltmeter'><defs><pattern id='sg' width='20' height='20' patternUnits='userSpaceOnUse'><path d='M20 0H0V20' fill='none' stroke='rgba(148,163,184,.1)'/></pattern><pattern id='sh' width='8' height='8' patternUnits='userSpaceOnUse' patternTransform='rotate(45)'><rect width='8' height='8' fill='#2e1065'/><path d='M0 0V8' stroke='#a78bfa' stroke-width='3'/></pattern></defs><rect width='760' height='520' rx='14' fill='url(#sg)'/><g class='part' data-p='anode' tabindex='0' role='button' aria-label='Open the anode chamber'><rect x='50' y='180' width='240' height='290' rx='8' fill='rgba(34,197,94,.08)' stroke='#4ade80' stroke-width='2'/><rect x='276' y='200' width='12' height='252' rx='2' fill='#94a3b8'/><rect id='mbf' x='268' y='200' width='8' height='252' rx='3' fill='#4ade80'/><text class='t' x='50' y='166'>Anode (−)</text><text class='t' x='170' y='494' text-anchor='middle' font-size='12'>CH₃COO⁻ + 2H₂O → 2CO₂ + 7H⁺ + 8e⁻</text><text class='t' x='170' y='511' text-anchor='middle' font-size='10.5' fill='#94a3b8'>anaerobic, pH ≈ 7, microbially catalysed</text></g><g class='part' data-p='mem' tabindex='0' role='button' aria-label='Open the membrane'><rect x='290' y='180' width='20' height='290' fill='url(#sh)' stroke='#a78bfa'/><text class='t' x='300' y='150' text-anchor='middle'>Membrane</text></g><g class='part' data-p='cat' tabindex='0' role='button' aria-label='Open the cathode chamber'><rect x='310' y='180' width='240' height='290' rx='8' fill='rgba(56,189,248,.08)' stroke='#38bdf8' stroke-width='2'/><rect x='522' y='200' width='12' height='252' rx='2' fill='#cbd5e1'/><rect x='534' y='200' width='6' height='252' rx='3' fill='#f59e0b' opacity='.85'/><text class='t' x='550' y='166' text-anchor='end'>Cathode (+)</text><text id='mcap' class='t' x='430' y='494' text-anchor='middle' font-size='12'>O₂ + 4H⁺ + 4e⁻ → 2H₂O</text><text id='mcap2' class='t' x='430' y='511' text-anchor='middle' font-size='10.5' fill='#94a3b8'>air-saturated, pH ≈ 7, E°′ ≈ +0.8 V vs SHE</text></g><g class='part' data-p='circ' tabindex='0' role='button' aria-label='Open the external circuit'><path d='M282 200V90H528V200' fill='none' stroke='#f59e0b' stroke-width='3'/><path d='M282 200V90H528V200' fill='none' stroke='transparent' stroke-width='22' pointer-events='stroke'/><rect x='375' y='76' width='60' height='28' rx='4' fill='#0b1220' stroke='#fbbf24' stroke-width='2'/><text class='t' x='405' y='95' text-anchor='middle'>R<tspan font-size='10' dy='3'>ext</tspan></text><text class='t' x='318' y='80' font-size='12'>e⁻ →</text></g><g id='mpr'></g><path d='M250 330H372' stroke='#fb7185' stroke-width='2' fill='none'/><polygon points='372,324 384,330 372,336' fill='#fb7185'/><text class='t' x='312' y='322' text-anchor='middle' font-size='12' fill='#fb7185'>H⁺ and other cations</text><path d='M8 250H44' stroke='#fde047' stroke-width='2'/><polygon points='44,244 56,250 44,256' fill='#fde047'/><text class='t' x='8' y='240' font-size='12' fill='#fde047'>Fuel in</text><path d='M612 330H562' stroke='#7dd3fc' stroke-width='2'/><polygon points='562,324 550,330 562,336' fill='#7dd3fc'/><text id='mo2' class='t' x='616' y='334' font-size='12' fill='#7dd3fc'>O₂ (air)</text><g id='mel'></g><circle cx='650' cy='150' r='54' fill='#0b1220' stroke='#64748b' stroke-width='3'/><path d='M615.4 130A40 40 0 0 1 684.6 130' fill='none' stroke='#334155' stroke-width='6'/><text class='t' x='598' y='128' font-size='11'>0</text><text class='t' x='688' y='128' font-size='11'>1 V</text><text class='t' x='650' y='186' text-anchor='middle' font-size='12'>Voltmeter</text><g id='mnd' transform='rotate(-60 650 150)'><line x1='650' y1='150' x2='650' y2='114' stroke='#22d3ee' stroke-width='3' stroke-linecap='round'/></g><circle cx='650' cy='150' r='5' fill='#22d3ee'/></svg><canvas id="mc"></canvas></div>
+<div class="mr"><span><b id="mv">0</b> V</span><span><b id="mi">0</b> mA</span><span><b id="mp">0</b> mW</span><span><b id="mpd">0</b> W/m²</span></div></div>
+<div class="card"><h2>Polarization and power curves</h2><canvas id="cv3" role="img" aria-label="Voltage and power density against current density"></canvas>
+<div class="chips"><span>Coulombic efficiency <b id="ce"></b></span><span>Internal resistance <b id="ri"></b></span><span>Microbial activity <b id="ba"></b></span></div>
+<p class="hint">Hover for exact values. The white dot is your operating point and the amber star is the maximum power point.</p>
+<div class="row3"><div class="seg" id="mode" role="group" aria-label="Level of detail"><button data-m="s" aria-pressed="true">Simple</button><button data-m="x" aria-pressed="false">Science</button></div><button id="pn" class="gh">Pin this curve</button><button id="pc" class="gh">Clear pin</button></div>
+<div class="why" id="why">Change any condition below and this note explains what happened.</div></div></div>
+<section class="sp" id="sp"><div><div class="spi">
+<div class="card"><h2>Voltage budget</h2><div class="lb" id="lb"></div><div class="lg" id="lg"></div></div>
+<div class="card"><h2>Live equations</h2><div id="eqs"></div></div>
+<div class="card"><h2>Assumptions</h2><ul class="ref"><li>Anode E°′ = −0.296 V and air cathode E°′ ≈ +0.8 V vs SHE (pH 7, 25 °C), with Nernst corrections for temperature, pH and acetate. Ferricyanide is fixed at +0.36 V.</li><li>Both chambers share one pH. Real cells develop a pH gradient that adds a loss.</li><li>Activation loss uses an RT/(αF)-type logarithmic term, ohmic loss is I·R, and mass transfer is −(RT/F)·ln(1 − I/I<sub>lim</sub>).</li><li>Power density is per projected anode area. Parameters are assumed and rounded. Outputs are simulated, not experimental, and not validated.</li></ul></div></div></div></section>
+<div class="card"><h2>Conditions</h2><div class="cgrid" id="cg"></div></div></div></section>
+<section class="slide" id="s4"><div class="s4"><h2>Challenges, future scope and sources</h2>
+<div class="g2"><div><h3>Real-world challenges</h3><div class="kg"><div class="k4"><b>Low power</b><span>A single cell gives well under 1 V under load and far less power than most other fuel cells, so many cells must be stacked or combined.</span></div><div class="k4"><b>Costly materials</b><span>Platinum catalysts and Nafion membranes work well but are expensive. Cheaper options such as activated carbon and ceramic separators often lose performance or durability.</span></div><div class="k4"><b>Internal resistance</b><span>Ions must cross the gap and membrane, so resistance rises with spacing and falls with conductivity. Power density usually drops as reactors get larger.</span></div><div class="k4"><b>Cathode bottleneck</b><span>Oxygen reduction is slow and catalysts foul over time. A pH gradient also builds up between the chambers and adds a loss.</span></div><div class="k4"><b>Lost electrons</b><span>Only part of the fuel’s electrons become current (coulombic efficiency). Methanogens, fermenters and other competing microbes in real wastewater divert electrons, and oxygen leaking through the membrane wastes more.</span></div><div class="k4"><b>Real-world stability</b><span>Wastewater changes in temperature, conductivity and composition. Biofilms and membranes foul, and cells in stacks can suffer voltage reversal.</span></div></div></div><div><h3>Future scope</h3><div class="kg"><div class="k4"><b>Better electrodes</b><span>3D carbon structures, graphene and nanotube composites and conductive coatings that hold more biofilm and move electrons faster.</span></div><div class="k4"><b>Cheaper catalysts and separators</b><span>Activated carbon, biochar and non-precious metal catalysts, with low-cost membranes that resist fouling.</span></div><div class="k4"><b>Smarter microbes</b><span>Selecting or engineering exoelectrogens and communities for faster extracellular electron transfer and better use of complex waste.</span></div><div class="k4"><b>Scale-up and power management</b><span>Modular stacked reactors, better hydraulics, and power electronics such as capacitors and boost converters to turn small voltages into usable power.</span></div><div class="k4"><b>Hybrid systems</b><span>Pairing MFCs with anaerobic digestion or biogas plants, microbial electrolysis for hydrogen, and desalination while treating wastewater.</span></div><div class="k4"><b>Self-powered sensing</b><span>Powering remote low-power sensors, and using MFCs themselves as biosensors for water quality.</span></div></div></div></div>
+<div class="card"><h3>Sources</h3><ol class="src"><li>Logan, B. E., Hamelers, B., Rozendal, R., Schröder, U., Keller, J., Freguia, S., Aelterman, P., Verstraete, W., &amp; Rabaey, K. (2006). Microbial fuel cells: methodology and technology. <i>Environmental Science &amp; Technology</i>, 40(17), 5181–5192.</li><li>Logan, B. E. (2008). <i>Microbial Fuel Cells</i>. Wiley.</li><li>Lovley, D. R. (2006). Bug juice: harvesting electricity with microorganisms. <i>Nature Reviews Microbiology</i>, 4, 497–508.</li><li>Rabaey, K., &amp; Verstraete, W. (2005). Microbial fuel cells: novel biotechnology for energy generation. <i>Trends in Biotechnology</i>, 23(6), 291–298.</li><li>Logan, B. E., &amp; Rabaey, K. (2012). Conversion of wastes into bioelectricity and chemicals by using microbial electrochemical technologies. <i>Science</i>, 337(6095), 686–690.</li><li>Bond, D. R., &amp; Lovley, D. R. (2003). Electricity production by <i>Geobacter sulfurreducens</i> attached to electrodes. <i>Applied and Environmental Microbiology</i>, 69(3), 1548–1555.</li><li>Reguera, G., McCarthy, K. D., Mehta, T., Nicoll, J. S., Tuominen, M. T., &amp; Lovley, D. R. (2005). Extracellular electron transfer via microbial nanowires. <i>Nature</i>, 435, 1098–1101.</li><li>Malvankar, N. S., Vargas, M., Nevin, K. P., et al. (2011). Tunable metallic-like conductivity in microbial nanowire networks. <i>Nature Nanotechnology</i>, 6, 573–579.</li><li>Wang, F., Gu, Y., O’Brien, J. P., et al. (2019). Structure of microbial nanowires reveals stacked hemes that transport electrons over micrometers. <i>Cell</i>, 177(2), 361–369.</li><li>Marsili, E., Baron, D. B., Shikhare, I. D., Coursolle, D., Gralnick, J. A., &amp; Bond, D. R. (2008). <i>Shewanella</i> secretes flavins that mediate extracellular electron transfer. <i>PNAS</i>, 105(10), 3968–3973.</li><li>Shi, L., Dong, H., Reguera, G., et al. (2016). Extracellular electron transfer mechanisms between microorganisms and minerals. <i>Nature Reviews Microbiology</i>, 14, 651–662.</li><li>Torres, C. I., Marcus, A. K., Lee, H.-S., Parameswaran, P., Krajmalnik-Brown, R., &amp; Rittmann, B. E. (2010). A kinetic perspective on extracellular electron transfer by anode-respiring bacteria. <i>FEMS Microbiology Reviews</i>, 34(1), 3–17.</li><li>Rozendal, R. A., Hamelers, H. V. M., &amp; Buisman, C. J. N. (2006). Effects of membrane cation transport on pH and microbial fuel cell performance. <i>Environmental Science &amp; Technology</i>, 40(17), 5206–5211.</li><li>Kim, J. R., Cheng, S., Oh, S.-E., &amp; Logan, B. E. (2007). Power generation using different cation, anion, and ultrafiltration membranes in microbial fuel cells. <i>Environmental Science &amp; Technology</i>, 41(3), 1004–1009.</li><li>Logan, B. E., Wallack, M. J., Kim, K.-Y., He, W., Feng, Y., &amp; Saikaly, P. E. (2015). Assessment of microbial fuel cell configurations and power densities. <i>Environmental Science &amp; Technology Letters</i>, 2(8), 206–214.</li><li>Potter, M. C. (1911). Electrical effects accompanying the decomposition of organic compounds. <i>Proceedings of the Royal Society B</i>, 84, 260–276.</li></ol><p class="hint">Model constants are rounded and partly assumed. These references were compiled from memory and not opened online from here, so please look each one up (for example by title in Google Scholar or via its DOI) before citing it.</p></div></div></section>
+<section class="slide" id="s5"><div class="s4"><h2>Scientific notes and model assumptions</h2><div class="g2"><div><h3>Established science</h3><div class="kg"><div class="k4"><b>Free-swimming and attached cells</b><span>Some electroactive bacteria swim freely (planktonic). Shewanella oneidensis MR-1, for example, has a polar flagellum. Much of the current in many systems comes from cells attached to the electrode as a biofilm, and Geobacter sulfurreducens is best known for thick electrode-attached biofilms. The balance depends on species and conditions. The swimming cells in the animation are schematic.</span></div><div class="k4"><b>Electron-transfer mechanisms</b><span>Geobacter: direct transfer through outer-membrane c-type cytochromes (for example OmcS and OmcZ) and extracellular filaments, either conductive type IV pili or cytochrome nanowires, whose exact roles are still debated. Shewanella MR-1: electrons pass from CymA through periplasmic proteins to the outer-membrane MtrCAB cytochrome complex, and secreted flavins (riboflavin and FMN) act as soluble electron shuttles (Marsili et al., 2008; Shi et al., 2016).</span></div><div class="k4"><b>Nafion membranes</b><span>Nafion is a cation-exchange membrane with sulfonate groups. It conducts protons, but under practical MFC conditions other cations such as Na⁺, K⁺ and NH₄⁺ are far more abundant than H⁺ and carry much of the charge, so it is not perfectly proton-selective. This can cause pH imbalance and extra loss, and some oxygen and substrate still cross (Rozendal et al., 2006; Kim et al., 2007).</span></div><div class="k4"><b>Reaction conditions</b><span>Anode: CH₃COO⁻ + 2H₂O → 2CO₂ + 7H⁺ + 8e⁻ is balanced with CO₂ as the product. Near pH 7 carbonate is mainly HCO₃⁻, and the reference potential E°′ = −0.296 V corresponds to CH₃COO⁻ + 4H₂O → 2HCO₃⁻ + 9H⁺ + 8e⁻ (anaerobic, pH 7, 25 °C, 5 mM acetate and 5 mM bicarbonate). Cathode: O₂ + 4H⁺ + 4e⁻ → 2H₂O has E°′ of roughly +0.8 V vs SHE at pH 7, 25 °C and air-saturated conditions. In alkaline or neutral catholytes it is often written O₂ + 2H₂O + 4e⁻ → 4OH⁻ (Logan et al., 2006).</span></div><div class="k4"><b>Competing microorganisms</b><span>Coulombic efficiency is the fraction of the electrons in the fuel that end up as current. Methanogens can consume acetate or hydrogen and release methane. Fermenters, sulfate and nitrate reducers, and aerobes using oxygen that leaks in also divert electrons. Complex substrates such as glucose or wastewater therefore usually give lower coulombic efficiency than acetate (Logan et al., 2006).</span></div><div class="k4"><b>Ferricyanide</b><span>Fe(CN)₆³⁻ + e⁻ → Fe(CN)₆⁴⁻ (about +0.36 V vs SHE) is an alternative cathodic electron acceptor, not an oxygen-reduction system. It avoids slow oxygen reduction and performs well in the laboratory, but it is consumed and must be replaced, so it is not sustainable for real applications (Logan et al., 2006).</span></div><div class="k4"><b>Species and conditions</b><span>Temperature optima, substrate use and bacterial activity depend on the species or community and on the operating conditions, such as reactor design, pH, ionic strength and biofilm age. No single curve fits all systems.</span></div></div></div><div><h3>Simplifications in this model</h3><div class="kg"><div class="k4"><b>Electrode potentials</b><span>E°′ values are taken at 25 °C and corrected for temperature only through RT/F. The anode is always treated as an acetate electrode, and glucose or wastewater are converted to acetate equivalents using 64 mg COD per mmol. Both chambers share one pH. The ferricyanide cathode is fixed at +0.36 V.</span></div><div class="k4"><b>Losses</b><span>Activation loss uses a lumped logarithmic form with slope RT/(αF) for anode and cathode, with assumed α values. Ohmic loss is I·R, where R comes from electrode spacing, conductivity and an assumed membrane area-specific resistance, plus a fixed 30 Ω. Mass-transfer loss is −(RT/F)·ln(1 − I/I_lim).</span></div><div class="k4"><b>Units and normalisation</b><span>Current density is I divided by the anode area, and power density is V·I divided by the anode area, in W/m². Published values may use cathode area or reactor volume, so comparisons need care.</span></div><div class="k4"><b>Biology</b><span>Activity is the product of illustrative Haldane (substrate), temperature, pH and biofilm-age factors. Maximum current density, coulombic-efficiency values and crossover currents are assumed parameters, not measured ones.</span></div><div class="k4"><b>Validation</b><span>Outputs are simulated by a simplified model. They are not experimental measurements and have not been validated against experimental data.</span></div></div></div></div><div class="card"><h3>Please note</h3><p class="hint" style="margin:0;font-size:14px">All bacterial, molecular and layer illustrations are schematic and not drawn to scale. Values shown by the simulator are model outputs, not experimental results.</p></div></div></section>
+</div>
+<nav class="nav"><button id="pv" class="gh" aria-label="Previous slide">‹</button><div id="dots"></div><button id="nx" class="gh" aria-label="Next slide">›</button></nav>
+<div class="tour" id="tour" hidden><p id="tt"></p><div><span id="tn"></span><button id="tb" class="gh">Back</button><button id="tx">Next</button><button id="tz" class="gh">Close</button></div></div>
+<div class="xv" id="xv" hidden><div class="xi" role="dialog" aria-label="Inside the cell"><div class="xh"><b id="xt"></b><div><button id="xj" class="gh">Zoom into the biofilm</button><button id="xc">Reassemble</button></div></div>
+<div class="xb"><div class="xs" id="xs"><canvas id="x3c"></canvas><svg id="xl"></svg><div id="nl"></div></div><div class="xk" id="xk"></div></div>
+<div class="jv" id="jv" hidden><p id="jc"></p><div class="jn"><button id="jb" class="gh">Back to layers</button><button id="jo" class="gh">Zoom out</button><span id="jd"></span><button id="ji">Zoom in</button></div></div>
+<p class="hint">Drag to rotate, scroll to zoom. Illustrations are schematic and not drawn to scale.</p></div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const SUB={acetate:{n:"Acetate",mu:1,ce:.9},glucose:{n:"Glucose",mu:.75,ce:.6},waste:{n:"Wastewater",mu:.55,ce:.4}};
+const MEM={nafion:{n:"Nafion (CEM)",r:30,x:.4},cem:{n:"Economy CEM",r:60,x:.5},aem:{n:"AEM",r:45,x:.8},none:{n:"No membrane",r:0,x:2.5}};
+const CAT={air:{n:"O₂ (air) with Pt catalyst",oc:.3,lim:1,a:.5},ac:{n:"O₂ (air) with activated carbon",oc:.36,lim:.8,a:.35},fe:{n:"Ferricyanide (not O₂)",oc:0,lim:1.4,a:.5,fe:1}};
+const rOf=v=>10*Math.pow(500,v/100);
+function model(s){
+const T=s.T+273.15,rt=8.314*T/96485,A=s.A,sub=SUB[s.sub],mem=MEM[s.mem],cat=CAT[s.cat],L=Math.LN10;
+const Ec=cat.fe?.361:.805-rt*L*(s.pH-7)-cat.oc,Ea=-.296-rt/8*Math.log(s.cod/64/5)-1.125*rt*L*(s.pH-7);
+const ocv=Ec-Ea-(s.mem=="none"?.05:0);
+const fS=s.cod/(200+s.cod+s.cod**2/8000)/.76,fT=.05+.95*Math.exp(-(((s.T-33)/10)**2)),fP=Math.exp(-(((s.pH-7.2)/1.3)**2)),fM=1-Math.exp(-s.age/3);
+const bio=sub.mu*fS*fT*fP*fM*(s.mem=="none"?.9:1),sc=A/(1+A/250);
+const Ia=Math.max(.02,.5*sc*bio),Ic=cat.lim*.7*sc,Il=Math.pow(Ia**-3+Ic**-3,-1/3);
+const Ax=.1*A,Rint=(s.d/100)/((s.k/10)*Ax*1e-4)+mem.r/Ax+30;
+const I0=.6*A/25*(.3+.7*Math.min(1,bio))*(cat.fe?3:1),b=rt*(1/cat.a+2);
+const ls=I=>({act:b*Math.log(1+I/I0),ohm:I*Rint/1000,mt:-rt*Math.log(1-Math.min(I/Il,.999))});
+const V=I=>ocv-ls(I).act-ls(I).ohm-ls(I).mt;
+let lo=0,hi=Il*.999;for(let n=0;n<50;n++){const m=(lo+hi)/2;V(m)-m*s.R/1000>0?lo=m:hi=m}
+const I=lo,Vo=Math.max(0,V(I)),l=ls(I),k=10/A,cv=[];let mp={pd:0,j:0};
+for(let n=0;n<=80;n++){const x=Il*.995*n/80,v=Math.max(0,V(x)),q={j:x*k,V:v,pd:v*x*k,...ls(x)};cv.push(q);if(q.pd>mp.pd)mp=q}
+return{Il,fS,fT,fP,fM,Rion:(s.d/100)/((s.k/10)*Ax*1e-4),Rm:mem.r/Ax,ocv,Vo,I,P:Vo*I,pd:Vo*I*k,j:I*k,l,Rint,bio,cv,mp,Ec,Ea,ce:sub.ce*I/(I+mem.x*A/25)}}
+
+const XD={
+anode:{t:"Anode chamber",l:[["Chamber wall","Sealed and oxygen-free, so the bacteria pass their electrons to the electrode instead of to O₂.","linear-gradient(135deg,#475569,#1e293b)"],["Electrolyte and fuel","Water, nutrients and the fuel (acetate, glucose or wastewater). How fast it is eaten follows Monod kinetics.","linear-gradient(160deg,#0ea5e9,#0c4a6e)"],["Biofilm","Electrode-attached exoelectrogens form a biofilm. Geobacter relies on outer-membrane cytochromes and conductive filaments; Shewanella uses outer-membrane cytochromes plus secreted flavin shuttles. Free-swimming cells contribute mainly through shuttles.","radial-gradient(circle at 30% 40%,#bbf7d0 2px,transparent 3px) 0 0/14px 14px,linear-gradient(160deg,#16a34a,#14532d)"],["Anode electrode","Porous carbon (cloth, felt or graphite) that collects the electrons and sends them into the circuit.","repeating-linear-gradient(45deg,#475569 0 4px,#1e293b 4px 8px)"]]},
+mem:{t:"Membrane",l:[["Polymer backbone","A tough fluorinated backbone gives the membrane its strength.","linear-gradient(135deg,#a78bfa,#4c1d95)"],["Ion channels","Sulfonate (−SO₃⁻) groups form hydrated channels that carry protons and other cations. Na⁺, K⁺ and NH₄⁺ are far more abundant than H⁺ near pH 7 and carry much of the charge, so Nafion is not perfectly proton-selective and pH can drift between the chambers.","repeating-linear-gradient(90deg,#c4b5fd 0 2px,#5b21b6 2px 10px)"],["Oxygen barrier","Limits, but does not completely stop, oxygen and fuel crossover. Crossover wastes electrons and lowers coulombic efficiency.","linear-gradient(160deg,#7c3aed,#2e1065)"]]},
+cat:{t:"Cathode chamber",l:[["Oxygen supply","Oxygen is the final electron acceptor, either dissolved in the water or from air.","radial-gradient(circle at 50% 50%,#e0f2fe 2px,transparent 3px) 0 0/16px 16px,linear-gradient(160deg,#38bdf8,#075985)"],["Catalyst layer","Platinum or activated carbon speeds up the slow oxygen reduction reaction. This is often the bottleneck.","radial-gradient(circle at 50% 50%,#fde68a 1.5px,transparent 2.5px) 0 0/9px 9px,linear-gradient(160deg,#b45309,#451a03)"],["Cathode electrode","Carbon cloth that delivers the arriving electrons to the catalyst.","repeating-linear-gradient(45deg,#64748b 0 4px,#1e293b 4px 8px)"],["Product: water","The reaction O₂ + 4H⁺ + 4e⁻ → 2H₂O closes the loop and leaves only water.","linear-gradient(160deg,#67e8f9,#155e75)"]]},
+circ:{t:"External circuit",l:[["Wire","Carries the electrons from the anode to the cathode, which is the current you can use.","linear-gradient(90deg,#b45309,#f59e0b,#b45309)"],["External resistor","Your load. The resistance you choose sets where the cell sits on the polarization curve.","repeating-linear-gradient(90deg,#f87171 0 12px,#1e293b 12px 18px)"],["Meter","Measures the voltage across the resistor. The current follows from I = V / R.","linear-gradient(160deg,#22d3ee,#164e63)"]]}};
+
+
+const $=id=>document.getElementById(id);
+const P1={sub:"acetate",cod:1000,T:30,pH:7,A:25,d:2,k:6,mem:"nafion",cat:"air",age:10,R:300};
+const PR=[["Lab acetate cell","Acetate fuel, Nafion membrane, air cathode, mature biofilm",P1],["Wastewater treatment","Real waste as fuel, no membrane, low conductivity",{sub:"waste",cod:600,T:25,pH:7.2,A:50,d:3,k:2,mem:"none",cat:"ac",age:8,R:200}],["Poorly designed cell","Cold, alkaline, young biofilm, wide electrode gap",{sub:"glucose",cod:300,T:18,pH:8.6,A:8,d:5,k:1.5,mem:"cem",cat:"ac",age:2,R:3000}],["Best case","Warm, tight spacing, ferricyanide cathode (laboratory only), thick biofilm",{sub:"acetate",cod:1200,T:33,pH:7.2,A:30,d:.5,k:15,mem:"nafion",cat:"fe",age:12,R:100}]];
+const S={...P1};let M=null,NM="";
+const rn=(a,b)=>a+Math.random()*(b-a),V3=(x,y,z)=>new THREE.Vector3(x,y,z);
+let R3=null,SC,CAM,SG,JG=[];const Xs={l:[],n:0,T:0,dir:1,mode:"stack",part:"",closing:false,docked:false,fl:0,az:.7,el:.5,dist:11,drag:null,last:0,jn:0,jt:1,run:false,cards:[]};
+function tx(w,fn){const c=document.createElement("canvas");c.width=c.height=w;fn(c.getContext("2d"),w);return new THREE.CanvasTexture(c)}
+function pat(k,base,acc){return tx(256,(g,w)=>{g.fillStyle=base;g.fillRect(0,0,w,w);g.fillStyle=g.strokeStyle=acc;
+if(k=="dots")for(let i=0;i<14;i++)for(let j=0;j<14;j++){g.beginPath();g.arc(9+i*18,9+j*18,3,0,7);g.fill()}
+if(k=="lines"){g.lineWidth=3;for(let i=-w;i<w*2;i+=16){g.beginPath();g.moveTo(i,0);g.lineTo(i+w,w);g.stroke();g.beginPath();g.moveTo(i,w);g.lineTo(i+w,0);g.stroke()}}
+if(k=="rods")for(let i=0;i<46;i++){g.save();g.translate(rn(0,w),rn(0,w));g.rotate(rn(0,6.28));g.beginPath();g.ellipse(0,0,14,5,0,0,7);g.fill();g.restore()}
+if(k=="holes"){g.globalAlpha=.55;for(let i=0;i<8;i++)for(let j=0;j<8;j++){g.beginPath();g.arc(16+i*32,16+j*32,8,0,7);g.fill()}}})}
+const M3=(c,o)=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.45,metalness:.1},o||{}));
+const SPEC={anode:[["plain","#475569","#94a3b8",.55],["dots","#0c4a6e","#fde047",.85],["rods","#14532d","#4ade80",1],["lines","#1e293b","#64748b",1]],mem:[["plain","#4c1d95","#a78bfa",1],["holes","#5b21b6","#e9d5ff",1],["plain","#2e1065","#7c3aed",1]],cat:[["dots","#075985","#e0f2fe",.8],["dots","#451a03","#fde68a",1],["lines","#1e293b","#94a3b8",1],["plain","#155e75","#67e8f9",.8]],circ:[["lines","#78350f","#f59e0b",1],["plain","#7f1d1d","#fca5a5",1],["dots","#164e63","#22d3ee",1]]};
+function buildStack(p){while(SG.children.length)SG.remove(SG.children[0]);
+Xs.l=SPEC[p].map(s=>{const geo=new THREE.BoxGeometry(3.6,.24,2.5),o={transparent:s[3]<1,opacity:s[3],roughness:.5},sd=M3(s[1],o),tp=M3(0xffffff,Object.assign({map:pat(s[0],s[1],s[2]),metalness:.1},o)),m=new THREE.Mesh(geo,[sd,sd,tp,tp,sd,sd]);
+m.add(new THREE.LineSegments(new THREE.EdgesGeometry(geo),new THREE.LineBasicMaterial({color:0xffffff,transparent:true,opacity:.4})));SG.add(m);return m});Xs.n=Xs.l.length}
+const rod=(L,r,mat)=>{const g=new THREE.Group(),c=new THREE.Mesh(new THREE.CylinderGeometry(r,r,L,14),mat);c.rotation.z=Math.PI/2;g.add(c);[-1,1].forEach(s=>{const b=new THREE.Mesh(new THREE.SphereGeometry(r,14,10),mat);b.position.x=s*L/2;g.add(b)});return g};
+const NN=["Fuel (acetate)","NADH and other carriers","Inner-membrane quinones","Periplasmic cytochromes","Outer-membrane cytochromes or filaments","Anode"];
+function buildJ(){const gm=M3(0x4ade80,{emissive:0x166534,roughness:.4});
+const g0=new THREE.Group(),bx=new THREE.BoxGeometry(5.2,3,3);g0.add(new THREE.Mesh(bx,M3(0x22d3ee,{transparent:true,opacity:.16})));g0.add(new THREE.LineSegments(new THREE.EdgesGeometry(bx),new THREE.LineBasicMaterial({color:0x67e8f9})));
+const e0=new THREE.Mesh(new THREE.BoxGeometry(.18,2.4,2.4),M3(0x94a3b8,{metalness:.5}));e0.position.x=1.9;g0.add(e0);
+for(let i=0;i<18;i++){const s=new THREE.Mesh(new THREE.SphereGeometry(.09,8,8),gm);s.position.set(rn(-2.3,1.6),rn(-1.2,1.2),rn(-1.2,1.2));g0.add(s)}
+const g1=new THREE.Group(),fm=M3(0x64748b,{metalness:.6,roughness:.35});
+for(let i=-3;i<=3;i++){const a=new THREE.Mesh(new THREE.CylinderGeometry(.2,.2,7,12),fm);a.rotation.x=Math.PI/2;a.position.x=i*.95;g1.add(a);const b=new THREE.Mesh(new THREE.CylinderGeometry(.2,.2,7,12),fm);b.rotation.z=Math.PI/2;b.position.set(0,.4,i*.95);g1.add(b)}
+for(let i=0;i<46;i++){const s=new THREE.Mesh(new THREE.SphereGeometry(rn(.12,.22),10,8),gm);s.position.set(rn(-3,3),rn(.05,.65),rn(-3,3));g1.add(s)}
+const g2=new THREE.Group(),pl=new THREE.Mesh(new THREE.BoxGeometry(7,.2,7),M3(0x1e293b));pl.position.y=-.1;g2.add(pl);
+const dm=new THREE.Mesh(new THREE.SphereGeometry(3.2,32,16,0,Math.PI*2,0,Math.PI/2),M3(0x22c55e,{transparent:true,opacity:.16,side:THREE.DoubleSide}));dm.scale.y=.4;g2.add(dm);
+for(let i=0;i<80;i++){const a=rn(0,6.28),d=Math.sqrt(Math.random())*2.7,r=rod(.5,.1,gm);r.position.set(Math.cos(a)*d,.2+(1-d/2.9)*rn(.1,.8),Math.sin(a)*d);r.rotation.set(rn(0,3),rn(0,6),rn(0,3));g2.add(r)}
+const g3=new THREE.Group(),cm=M3(0x22c55e,{transparent:true,opacity:.5,emissive:0x14532d,side:THREE.DoubleSide});const cb=rod(3.4,.8,cm);cb.position.x=-1.5;g3.add(cb);
+for(let i=0;i<9;i++){const s=new THREE.Mesh(new THREE.SphereGeometry(.14,10,8),M3(0xfde047,{emissive:0xca8a04}));s.position.set(-2.9+i*.35,rn(-.4,.4),rn(-.4,.4));g3.add(s)}
+const pm=M3(0x67e8f9,{emissive:0x0891b2,roughness:.3});for(let i=0;i<4;i++){const c=new THREE.CatmullRomCurve3([V3(.3,rn(-.3,.3),rn(-.3,.3)),V3(1.3,rn(-.7,.7),rn(-.7,.7)),V3(2.5,rn(-.9,.9),rn(-.9,.9)),V3(3.6,rn(-.6,.6),rn(-.6,.6))]);g3.add(new THREE.Mesh(new THREE.TubeGeometry(c,24,.05,6),pm))}
+const p3=new THREE.Mesh(new THREE.BoxGeometry(.2,3.4,3.4),M3(0x94a3b8,{metalness:.5}));p3.position.x=3.7;g3.add(p3);g3.position.x=-.6;
+const g4=new THREE.Group(),P=[[-5,.8,0],[-3,-.6,1],[-1,.8,-.6],[1,-.4,.6],[3,.6,-.4],[5,0,0]].map(a=>V3(...a)),cv=new THREE.CatmullRomCurve3(P),cols=[0xf59e0b,0x38bdf8,0xa78bfa,0xfde047,0x2dd4bf,0x94a3b8];
+g4.add(new THREE.Mesh(new THREE.TubeGeometry(cv,90,.07,8),M3(0x22d3ee,{emissive:0x0e7490,transparent:true,opacity:.6})));
+const nodes=P.map((p,i)=>{const n=new THREE.Mesh(i==5?new THREE.BoxGeometry(.5,1.6,1.6):new THREE.SphereGeometry(.42,20,16),M3(cols[i],{emissive:cols[i],emissiveIntensity:.25,roughness:.3}));n.position.copy(p);g4.add(n);return n});
+const es=Array.from({length:10},()=>{const m=new THREE.Mesh(new THREE.SphereGeometry(.12,10,8),new THREE.MeshBasicMaterial({color:0xfff7b0}));g4.add(m);return m});Xs.e4={curve:cv,nodes,es};
+$("nl").innerHTML=NN.map(n=>`<span class="nl">${n}</span>`).join("");
+JG=[g0,g1,g2,g3,g4];JG.forEach(g=>{g.visible=false;SC.add(g)})}
+function init3(){if(R3)return true;if(typeof THREE=="undefined")return false;try{R3=new THREE.WebGLRenderer({canvas:$("x3c"),antialias:true,alpha:true})}catch(e){R3=null;return false}
+R3.setPixelRatio(Math.min(devicePixelRatio||1,2));SC=new THREE.Scene();CAM=new THREE.PerspectiveCamera(34,1,.1,100);
+SC.add(new THREE.AmbientLight(0xffffff,.75));const dl=new THREE.DirectionalLight(0xffffff,1.1);dl.position.set(4,8,5);SC.add(dl);const pl=new THREE.PointLight(0x22d3ee,.9,40);pl.position.set(-6,3,4);SC.add(pl);
+const ft=tx(256,(g,w)=>{const r=g.createRadialGradient(w/2,w/2,0,w/2,w/2,w/2);r.addColorStop(0,"rgba(0,0,0,.6)");r.addColorStop(1,"rgba(0,0,0,0)");g.fillStyle=r;g.fillRect(0,0,w,w)});
+const fl=new THREE.Mesh(new THREE.PlaneGeometry(11,11),new THREE.MeshBasicMaterial({map:ft,transparent:true,depthWrite:false}));fl.rotation.x=-Math.PI/2;fl.position.y=-2.9;SC.add(fl);
+SG=new THREE.Group();SC.add(SG);buildJ();
+const c=$("x3c");c.addEventListener("pointerdown",e=>{Xs.drag=[e.clientX,e.clientY];c.setPointerCapture(e.pointerId)});
+c.addEventListener("pointermove",e=>{if(!Xs.drag)return;Xs.az-=(e.clientX-Xs.drag[0])*.008;Xs.el=Math.max(.15,Math.min(1.2,Xs.el+(e.clientY-Xs.drag[1])*.006));Xs.drag=[e.clientX,e.clientY]});
+c.addEventListener("pointerup",()=>{Xs.drag=null});c.addEventListener("wheel",e=>{e.preventDefault();Xs.dist=Math.max(7,Math.min(18,Xs.dist+e.deltaY*.01))},{passive:false});return true}
+function size3(){const s=$("xs"),w=s.clientWidth,h=s.clientHeight;R3.setSize(w,h,false);CAM.aspect=w/h;CAM.updateProjectionMatrix()}
+const GAP=1.05,STG=.13,DUR=1.15,HOLD=.5;
+function lay(dt){const n=Xs.n,tot=HOLD+(n-1)*STG+DUR;Xs.T=Math.max(0,Math.min(tot,Xs.T+dt*Xs.dir));
+Xs.l.forEach((m,i)=>{const c=i-(n-1)/2,p=Math.max(0,Math.min(1,(Xs.T-HOLD-i*STG)/DUR)),e=1-Math.pow(1-p,3);m.position.y=c*.26+c*(GAP-.26)*e;m.rotation.y=Math.sin(p*Math.PI)*.14*(i%2?1:-1);
+if(Xs.cards[i])Xs.cards[i].el.classList.toggle("on",p>.6&&!Xs.closing)});
+if(Xs.closing&&Xs.T<=0&&!Xs.docked){Xs.docked=true;Xs.fl=1;setTimeout(finish,800)}
+if(Xs.fl>0){Xs.fl=Math.max(0,Xs.fl-dt/.7);const k=Math.sin(Xs.fl*Math.PI);SG.scale.y=1-.1*k;Xs.l.forEach(m=>{const t=m.material[2];t.emissive.set(0x22d3ee);t.emissiveIntensity=.7*k})}}
+function jf(t,dt){const g=JG[Xs.jn];Xs.jt=Math.min(1,Xs.jt+dt/1.1);g.scale.setScalar(.3+.7*(1-Math.pow(1-Xs.jt,3)));
+if(Xs.jn==4){const E=Xs.e4,nl=[...$("nl").children],s=$("xs");g.updateMatrixWorld();E.es.forEach((m,i)=>m.position.copy(E.curve.getPoint((t*.07+i/E.es.length)%1)));
+E.nodes.forEach((n,i)=>{let d=9;E.es.forEach(m=>{d=Math.min(d,m.position.distanceTo(n.position))});n.scale.setScalar(1+.4*Math.max(0,1-d/1.1));const v=n.position.clone();g.localToWorld(v);v.project(CAM);nl[i].style.left=(v.x+1)/2*s.clientWidth+"px";nl[i].style.top=(1-v.y)/2*s.clientHeight+"px"})}}
+function leaders(){const L=$("xl");if(innerWidth<800||Xs.mode!="stack"){L.innerHTML="";return}const st=$("xs").getBoundingClientRect();let h="";
+Xs.l.forEach((m,i)=>{const k=Xs.cards[i];if(!k||!k.el.classList.contains("on"))return;const v=V3(1.8,0,0);m.localToWorld(v);v.project(CAM);const ax=(v.x+1)/2*st.width,ay=(1-v.y)/2*st.height,r=k.el.getBoundingClientRect();
+h+=`<path d="M${ax} ${ay}L${r.left-st.left} ${r.top-st.top+r.height/2}" stroke="rgba(34,211,238,.75)" stroke-width="1.3" fill="none"/><circle cx="${ax}" cy="${ay}" r="3.5" fill="#22d3ee"/>`});L.innerHTML=h}
+function x3loop(now){if($("xv").hidden){Xs.run=false;return}const dt=Math.min(.05,(now-Xs.last)/1000||0);Xs.last=now;
+if(Xs.mode=="stack")lay(dt);else jf(now/1000,dt);if(!Xs.drag&&!Xs.closing)Xs.az+=dt*.12;
+CAM.position.set(Xs.dist*Math.cos(Xs.el)*Math.sin(Xs.az),Xs.dist*Math.sin(Xs.el),Xs.dist*Math.cos(Xs.el)*Math.cos(Xs.az));CAM.lookAt(0,0,0);R3.render(SC,CAM);leaders();requestAnimationFrame(x3loop)}
+function setMode(m){Xs.mode=m;if(SG)SG.visible=m=="stack";JG.forEach((g,i)=>g.visible=m=="j"&&i==Xs.jn);$("xk").hidden=m=="j";$("jv").hidden=m!="j";$("xj").hidden=m=="j";$("nl").style.display=m=="j"&&Xs.jn==4?"block":"none";$("xl").innerHTML=""}
+const JC=[["The reactor","About 10 cm across: a vessel of fuel and water with a carbon electrode."],["The electrode surface","Carbon fibres about 10 µm thick. Electroactive bacteria attach and grow into a biofilm, while other cells stay free-swimming in the liquid."],["The biofilm","Electrode-attached cells packed in a sticky matrix, often tens of micrometres thick in laboratory studies. Cells at the electrode pass electrons directly; in thick Geobacter biofilms electrons also move through the matrix. Schematic."],["A single bacterium","Schematic cell. Inner-membrane quinones and periplasmic cytochromes (yellow) pass electrons to outer-membrane cytochromes. Geobacter can also use extracellular filaments (conductive pili or cytochrome nanowires); Shewanella uses outer-membrane cytochromes and secreted flavin shuttles. Not to scale."],["The electron path","Generalised path: fuel oxidation, NADH, quinones, periplasmic cytochromes, then outer-membrane cytochromes or extracellular filaments to the electrode. Shewanella: CymA to MtrCAB, plus flavin shuttles. Geobacter: OmcS and OmcZ cytochromes and conductive filaments."]];
+function jgo(n){Xs.jn=Math.max(0,Math.min(4,n));JG.forEach((g,i)=>g.visible=i==Xs.jn);Xs.jt=0;$("jc").innerHTML=`<b>${JC[Xs.jn][0]}.</b> ${JC[Xs.jn][1]}`;$("jd").textContent=`${Xs.jn+1} of 5`;$("jo").disabled=!Xs.jn;$("ji").disabled=Xs.jn==4;
+$("nl").style.display=Xs.jn==4?"block":"none";Xs.dist=Xs.jn==4?14:10.5;Xs.el=.45;const c=$("x3c");c.classList.remove("zin");void c.offsetWidth;c.classList.add("zin")}
+const XDF={t:"Cathode chamber (ferricyanide)",l:[["Ferricyanide catholyte","A solution of Fe(CN)₆³⁻ is the electron acceptor here, not oxygen. It is reduced to Fe(CN)₆⁴⁻ and consumed, so it must be replaced.",""],["Electrode surface","Electron transfer at carbon is fast, so little catalyst is needed. This is why ferricyanide is popular in laboratory tests.",""],["Cathode electrode","Carbon cloth or felt that delivers the arriving electrons.",""],["Product: ferrocyanide","Fe(CN)₆³⁻ + e⁻ → Fe(CN)₆⁴⁻ at about +0.36 V vs SHE, independent of oxygen and, to a first approximation, of pH.",""]]};
+function catUI(){const f=S.cat=="fe";$("ob").style.display=f?"none":"";$("mcap").textContent=f?"Fe(CN)₆³⁻ + e⁻ → Fe(CN)₆⁴⁻":"O₂ + 4H⁺ + 4e⁻ → 2H₂O";$("mcap2").textContent=f?"catholyte reagent, E°′ ≈ +0.36 V vs SHE, consumed":"air-saturated, pH ≈ 7, E°′ ≈ +0.8 V vs SHE";$("mo2").textContent=f?"Ferricyanide in":"O₂ (air)"}
+function openX(p){const D=(p=="cat"&&S.cat=="fe")?XDF:XD[p];Xs.part=p;$("xt").textContent=D.t;$("xv").classList.remove("fade");$("xv").hidden=false;
+if(!init3()){$("xk").hidden=false;$("xk").innerHTML='<div class="kc on"><h4>3D view unavailable</h4><p>This browser could not start WebGL.</p></div>';return}
+setMode("stack");buildStack(p);Object.assign(Xs,{T:0,dir:1,closing:false,docked:false,fl:0,az:.7,el:.5,dist:11});SG.scale.y=1;
+$("xk").innerHTML=D.l.map((l,i)=>`<div class="kc" data-i="${i}"><h4>${l[0]}</h4><p>${l[1]}</p></div>`).reverse().join("");Xs.cards=D.l.map((_,i)=>({el:$("xk").querySelector(`[data-i="${i}"]`)}));
+size3();Xs.last=performance.now();if(!Xs.run){Xs.run=true;requestAnimationFrame(x3loop)}$("xc").focus()}
+function finish(){$("xv").classList.add("fade");setTimeout(()=>{$("xv").hidden=true;const g=document.querySelector(`.part[data-p="${Xs.part}"]`);if(g){g.classList.add("flash");setTimeout(()=>g.classList.remove("flash"),1500)}},520)}
+function reassemble(){if(!R3||Xs.mode=="j")return finish();if(Xs.closing)return;Xs.closing=true;Xs.dir=-1;Xs.cards.forEach(k=>k.el.classList.remove("on"))}
+$("xj").onclick=()=>{Xs.closing=false;setMode("j");jgo(0)};$("jb").onclick=()=>{Xs.dir=1;setMode("stack")};$("ji").onclick=()=>jgo(Xs.jn+1);$("jo").onclick=()=>jgo(Xs.jn-1);
+$("xc").onclick=reassemble;$("xv").addEventListener("click",e=>{if(e.target==$("xv"))reassemble()});document.addEventListener("keydown",e=>{if(e.key=="Escape"&&!$("xv").hidden)reassemble()});
+addEventListener("resize",()=>{if(R3&&!$("xv").hidden)size3()});
+document.querySelectorAll(".part").forEach(g=>{g.addEventListener("click",()=>openX(g.dataset.p));g.addEventListener("keydown",e=>{if(e.key=="Enter"||e.key==" "){e.preventDefault();openX(g.dataset.p)}})});
+const sl=[...document.querySelectorAll(".slide")];let cur=0;
+function go(n){cur=Math.max(0,Math.min(sl.length-1,n));sl.forEach((s,i)=>{s.classList.toggle("on",i==cur);s.classList.toggle("past",i<cur)});document.querySelectorAll("#dots button").forEach((d,i)=>d.setAttribute("aria-current",i==cur));$("pv").disabled=!cur;$("nx").disabled=cur==sl.length-1}
+sl.forEach((_,i)=>{const b=document.createElement("button");b.setAttribute("aria-label","Go to slide "+(i+1));b.onclick=()=>go(i);$("dots").appendChild(b)});
+$("pv").onclick=()=>go(cur-1);$("nx").onclick=()=>go(cur+1);$("st").onclick=()=>go(1);
+$("nm").addEventListener("input",e=>{NM=e.target.value.trim().slice(0,24)});$("nm").addEventListener("keydown",e=>{if(e.key=="Enter")go(1)});
+document.addEventListener("keydown",e=>{if($("xv").hidden&&document.activeElement.tagName!="INPUT"){if(e.key=="ArrowRight")go(cur+1);if(e.key=="ArrowLeft")go(cur-1)}});
+function upd(){const m=model(S);M=m;$("v").textContent=m.Vo.toFixed(3);$("i").textContent=m.I.toFixed(2);$("p").textContent=m.P.toFixed(3);$("pd").textContent=m.pd.toFixed(3);
+const bo=.2+.8*Math.min(1,m.bio);$("bf").setAttribute("opacity",bo);
+const lv=Math.min(1,m.P/.7);$("bu").setAttribute("opacity",.12+.88*lv);$("bg").setAttribute("opacity",lv);
+const n=Math.round(8+10*Math.min(1,m.I/6)),du=Math.max(.8,7/(.5+m.I));
+$("el").innerHTML=Array.from({length:n},(_,q)=>`<circle r="4" fill="#facc15" filter="url(#gl)" opacity="${m.I>.02?1:.15}"><animateMotion dur="${du}s" begin="${-q*du/n}s" repeatCount="indefinite" path="M293 190V70H581V190"/></circle>`).join("")}
+PR.forEach(([n,d,o],q)=>{const b=document.createElement("button");b.innerHTML=`<b>${n}</b><small>${d}</small>`;b.onclick=()=>{Object.assign(S,o);upd();document.querySelectorAll("#pz button").forEach(z=>z.classList.toggle("on",z==b))};if(!q)b.classList.add("on");$("pz").appendChild(b)});
+let ob="";for(let q=0;q<7;q++)ob+=`<circle class="o2" cx="${520+(q*17)%40}" cy="${440-(q*23)%60}" r="4.5" fill="#7dd3fc" style="animation-delay:${-q*.5}s"/>`;$("ob").innerHTML=ob;
+let pr="";for(let q=0;q<7;q++)pr+=`<circle r="3.5" cy="${215+q*34}" fill="#fb7185"><animate attributeName="cx" values="300;372" dur="2.6s" begin="${-q*.37}s" repeatCount="indefinite"/></circle>`;$("pr").innerHTML=pr;
+/* swimming bacteria: run-reverse-flick motion, one polar flagellum */
+const mk=(n,W,H)=>Array.from({length:n},()=>({x:10+Math.random()*(W-20),y:10+Math.random()*(H-20),a:Math.random()*6.283,v:.7+Math.random()*.6,t:Math.random()*3,ph:Math.random()*6.283,k:0}));
+const B=mk(14,216,252),Hm=mk(22,900,700),F=mk(40,216,252),RM=matchMedia("(prefers-reduced-motion:reduce)").matches;
+function step(L,W,H,dt,sp){L.forEach(b=>{b.t-=dt;if(b.t<=0){b.t=1.4+Math.random()*2.2;b.k++;b.a+=b.k%2?Math.PI+(Math.random()-.5)*.5:(Math.random()<.5?1:-1)*Math.PI/2}
+const v=b.v*38*sp;b.x+=Math.cos(b.a)*v*dt;b.y+=Math.sin(b.a)*v*dt;b.a+=Math.sin(b.t*5+b.ph)*.4*dt;
+if(b.x<8){b.x=8;b.a=Math.PI-b.a}if(b.x>W-12){b.x=W-12;b.a=Math.PI-b.a}if(b.y<8){b.y=8;b.a=-b.a}if(b.y>H-8){b.y=H-8;b.a=-b.a}})}
+function drawB(x,b,t,s,al){x.save();x.translate(b.x*s,b.y*s);x.rotate(b.a);x.globalAlpha=al;const L=11*s,W=3.4*s;
+x.beginPath();for(let i=0;i<=14;i++){const u=i/14,px=-L-u*22*s,py=Math.sin(u*9-t*14+b.ph)*3.4*s*u;i?x.lineTo(px,py):x.moveTo(px,py)}x.strokeStyle="#bbf7d0";x.lineWidth=Math.max(.8,.9*s);x.lineCap="round";x.stroke();
+const g=x.createLinearGradient(0,-W,0,W);g.addColorStop(0,"#bbf7d0");g.addColorStop(.5,"#4ade80");g.addColorStop(1,"#15803d");
+x.beginPath();x.moveTo(-L+W,-W);x.lineTo(L-W,-W);x.arc(L-W,0,W,-Math.PI/2,Math.PI/2);x.lineTo(-L+W,W);x.arc(-L+W,0,W,Math.PI/2,Math.PI*1.5);x.closePath();x.fillStyle=g;x.fill();x.strokeStyle="rgba(255,255,255,.55)";x.lineWidth=Math.max(.6,.6*s);x.stroke();
+x.beginPath();x.ellipse(-L*.1,-W*.35,L*.55,W*.22,0,0,7);x.fillStyle="rgba(255,255,255,.35)";x.fill();x.restore()}
+function fit(c){const d=devicePixelRatio||1,w=c.clientWidth,h=c.clientHeight;if(c.width!=Math.round(w*d)||c.height!=Math.round(h*d)){c.width=Math.round(w*d);c.height=Math.round(h*d)}return[c.width,c.height]}
+let last=0;
+function tick(now){const dt=RM?0:Math.min(.05,(now-last)/1000||0),t=now/1000;last=now;
+if(cur==0){const c=$("bgc"),[w,h]=fit(c),x=c.getContext("2d"),s=w/900;x.clearRect(0,0,w,h);Hm.forEach(b=>{if(b.y>h/s-10)b.y=h/s-10});step(Hm,900,h/s,dt,.8);Hm.forEach(b=>drawB(x,b,t,s*1.7,.3))}
+else if((cur==1||cur==2)&&M){const c=$(cur==1?"ac":"mc"),[w,h]=fit(c),x=c.getContext("2d"),s=w/216,sp=.25+.75*Math.min(1,M.bio);x.clearRect(0,0,w,h);
+const nf=Math.min(40,Math.round(S.cod/80));x.fillStyle="rgba(253,224,71,.6)";F.slice(0,nf).forEach(f=>{f.x+=(Math.random()-.5)*14*dt;f.y+=(Math.random()-.5)*14*dt;f.x=Math.max(4,Math.min(206,f.x));f.y=Math.max(4,Math.min(248,f.y));x.beginPath();x.arc(f.x*s,f.y*s,1.5*s,0,7);x.fill()});
+step(B,216,252,dt,sp);B.forEach(b=>drawB(x,b,t,s,1));
+const na=Math.round(M.fM*8);for(let q=0;q<na;q++)drawB(x,{x:211,y:18+q*29,a:Math.PI/2+.18*Math.sin(q*2),ph:q},t,s,.95)}
+requestAnimationFrame(tick)}
+/* quick tour, personalised with the entered name */
+const nm=(a,b)=>NM?a.replace("#",NM):b;
+const TR=[[1,"#cw",()=>nm("Hey #! Watch","Watch")+" the lamp in the circuit. It glows brighter as the cell makes more power."],[1,"#cw",()=>nm("#, click","Click")+" any part of the cell to split it open."],[1,"#rd",()=>"These readouts update live as the cell works."],[1,"#pz",()=>nm("Now try a preset, #:","Now try a preset:")+" watch the lamp, the bacteria and the numbers change."]];
+function tour(n){document.querySelectorAll(".hl").forEach(e=>e.classList.remove("hl"));const t=$("tour");if(n<0||n>=TR.length){t.hidden=true;return}t.hidden=false;t.dataset.n=n;go(TR[n][0]);$("tt").textContent=TR[n][2]();$("tn").textContent=(n+1)+" of "+TR.length;
+setTimeout(()=>document.querySelector(TR[n][1]).classList.add("hl"),350);$("tb").disabled=!n;$("tx").textContent=n==TR.length-1?"Finish":"Next"}
+$("tg").onclick=()=>tour(0);$("tx").onclick=()=>tour(+$("tour").dataset.n+1);$("tb").onclick=()=>tour(+$("tour").dataset.n-1);$("tz").onclick=()=>tour(-1);
+const G3=[["Microbes",["sub","cod","T","pH","age"]],["Electrodes",["A","d","cat"]],["Cell design",["mem","k"]],["Load",["R"]]];
+const C3={sub:{l:"Substrate",o:SUB,tip:"Acetate is a simple, widely used fuel. Glucose and wastewater also feed fermenters and methanogens that divert electrons, so coulombic efficiency is usually lower."},
+cod:{l:"Substrate concentration",u:" mg/L",a:100,z:3000,s:50,tip:"More food means more activity, until very high levels slow the bacteria (substrate inhibition). The response depends on the species and reactor."},
+T:{l:"Temperature",u:" °C",a:15,z:45,s:1,tip:"The optimum depends on the species and conditions. Many mesophilic exoelectrogens work best at roughly 25 to 35 °C, so the model uses an illustrative curve."},
+pH:{l:"pH",u:"",a:5,z:9,s:.1,tip:"Many exoelectrogens prefer near-neutral pH, but tolerance varies between species and communities."},
+age:{l:"Biofilm age",u:" days",a:1,z:14,s:1,tip:"The biofilm needs days to grow before the cell reaches full power."},
+A:{l:"Electrode area",u:" cm²",a:5,z:100,s:1,tip:"More surface gives the biofilm more room, with diminishing returns as cells get bigger."},
+d:{l:"Electrode spacing",u:" cm",a:.5,z:5,s:.5,tip:"Ions must cross the gap, so a wider gap raises internal resistance."},
+cat:{l:"Cathode",o:CAT,tip:"Oxygen reduction is slow, so an air cathode is often the bottleneck. Ferricyanide avoids this by being a different electron acceptor, but it is consumed."},
+mem:{l:"Membrane",o:MEM,tip:"Membranes add resistance and are not perfectly selective, but without one more oxygen leaks to the anode and wastes electrons."},
+k:{l:"Electrolyte conductivity",u:" mS/cm",a:1,z:20,s:.5,tip:"Salty solutions carry ions better. Low-conductivity wastewater hurts performance."},
+R:{l:"External resistance",log:1,tip:"Power peaks when the external resistance roughly matches the cell’s internal resistance."}};
+const PA3={l:46,r:50,t:26,b:34};let prev3=null,shown3=null,raf3=0,hv3=-1,pin3=null;
+function build3(){const g=$("cg");G3.forEach(([t,ks])=>{const f=document.createElement("fieldset");f.innerHTML=`<legend>${t}</legend>`;
+ks.forEach(k=>{const c=C3[k],d=document.createElement("div");d.className="ctl";
+d.innerHTML=`<label for="c_${k}">${c.l}<span id="o_${k}"></span></label>`+(c.o?`<select id="c_${k}">${Object.entries(c.o).map(([a,b])=>`<option value="${a}">${b.n}</option>`).join("")}</select>`:c.log?`<input type="range" id="c_${k}" min="0" max="100" step="1">`:`<input type="range" id="c_${k}" min="${c.a}" max="${c.z}" step="${c.s}">`);
+f.appendChild(d);const e=d.querySelector("input,select");e.addEventListener("input",()=>{S[k]=c.o?e.value:c.log?rOf(+e.value):+e.value;sync3();upd(k)})});g.appendChild(f)})}
+function sync3(){Object.keys(C3).forEach(k=>{const e=$("c_"+k),c=C3[k];if(c.o)e.value=S[k];else{e.value=c.log?100*Math.log(S.R/10)/Math.log(500):S[k];e.style.setProperty("--pct",(e.value-e.min)/(e.max-e.min)*100+"%")}})}
+function lab3(){Object.keys(C3).forEach(k=>{const c=C3[k],o=$("o_"+k);o.textContent=c.o?"":c.log?(S.R>=1000?(S.R/1000).toFixed(2)+" kΩ":Math.round(S.R)+" Ω"):(+S[k]).toFixed(c.s<1?1:0)+c.u})}
+function upd3(k){const m=M;sync3();lab3();
+$("mv").textContent=m.Vo.toFixed(3);$("mi").textContent=m.I.toFixed(2);$("mp").textContent=m.P.toFixed(3);$("mpd").textContent=m.pd.toFixed(3);
+$("ce").textContent=(m.ce*100).toFixed(0)+"%";$("ri").textContent=Math.round(m.Rint)+" Ω";$("ba").textContent=Math.round(Math.min(1,m.bio)*100)+"%";
+if(k&&prev3){const dp=(m.P-prev3.P)/Math.max(prev3.P,1e-6)*100;$("why").innerHTML=`<b>${C3[k].l}.</b> ${C3[k].tip} Power is now <b>${dp>=0?"up":"down"} ${Math.abs(dp).toFixed(0)}%</b>.`}
+prev3=m;
+const seg=[["Cell voltage",m.Vo,"#4ade80"],["Activation loss",m.l.act,"#fbbf24"],["Ohmic loss",m.l.ohm,"#fb7185"],["Mass-transfer loss",m.l.mt,"#a78bfa"]];
+$("lb").innerHTML=seg.map(s=>`<i style="width:${Math.max(0,s[1])/m.ocv*100}%;background:${s[2]}"></i>`).join("");
+$("lg").innerHTML=`<span><span><u style="background:#64748b"></u>Open-circuit voltage</span><b>${(m.ocv*1000).toFixed(0)} mV</b></span>`+seg.map(s=>`<span><span><u style="background:${s[2]}"></u>${s[0]}</span><b>${(s[1]*1000).toFixed(0)} mV</b></span>`).join("");
+const f3=n=>n.toFixed(3),R=[["Cell potential","E<sub>cell</sub> = E<sub>cathode</sub> − E<sub>anode</sub>",`${f3(m.Ec)} − (${f3(m.Ea)}) = ${f3(m.Ec-m.Ea)} V`],
+["Voltage under load","V = OCV − η<sub>act</sub> − I·R<sub>int</sub> − η<sub>mt</sub>",`${f3(m.ocv)} − ${f3(m.l.act)} − ${f3(m.l.ohm)} − ${f3(m.l.mt)} = ${f3(m.Vo)} V`],
+["Internal resistance","R<sub>int</sub> = R<sub>electrolyte</sub> + R<sub>membrane</sub> + R<sub>base</sub>",`${m.Rion.toFixed(0)} + ${m.Rm.toFixed(0)} + 30 = ${m.Rint.toFixed(0)} Ω`],
+["Microbial activity","μ·f(S)·f(T)·f(pH)·f(biofilm)",`${SUB[S.sub].mu.toFixed(2)} × ${m.fS.toFixed(2)} × ${m.fT.toFixed(2)} × ${m.fP.toFixed(2)} × ${m.fM.toFixed(2)} = ${m.bio.toFixed(2)}`],
+["Maximum power","P is largest when R<sub>ext</sub> ≈ R<sub>int</sub>",`R<sub>ext</sub> ${Math.round(S.R)} Ω, R<sub>int</sub> ${Math.round(m.Rint)} Ω`]];
+$("eqs").innerHTML=R.map(r=>`<div class="eqr"><span>${r[0]}</span><em>${r[1]}</em><code>${r[2]}</code></div>`).join("");
+const n=Math.round(8+10*Math.min(1,m.I/6)),du=Math.max(.8,7/(.5+m.I));$("mel").innerHTML=Array.from({length:n},(_,q)=>`<circle r="3.5" fill="#facc15" opacity="${m.I>.02?1:.15}"><animateMotion dur="${du}s" begin="${-q*du/n}s" repeatCount="indefinite" path="M282 200V90H528V200"/></circle>`).join("");$("mbf").setAttribute("opacity",$("bf").getAttribute("opacity"));$("mnd").setAttribute("transform",`rotate(${-60+Math.min(1,m.Vo)*120} 650 150)`);tween3(m)}
+function tween3(m){const a=shown3?shown3.map(p=>({...p})):m.cv.map(p=>({...p})),b=m.cv,t0=performance.now();cancelAnimationFrame(raf3);
+(function f(now){const t=Math.min(1,(now-t0)/380),e=1-Math.pow(1-t,3);shown3=b.map((p,i)=>{const o={},q=a[i];for(const k in p)o[k]=q[k]+(p[k]-q[k])*e;return o});draw3();if(t<1)raf3=requestAnimationFrame(f)})(t0)}
+function draw3(){if(!shown3||!prev3)return;const c=$("cv3"),x=c.getContext("2d"),dp=devicePixelRatio||1,w=c.clientWidth,h=c.clientHeight;c.width=w*dp;c.height=h*dp;x.setTransform(dp,0,0,dp,0,0);
+const m=prev3,cv=shown3,pw=w-PA3.l-PA3.r,ph=h-PA3.t-PA3.b,xm=5,pm=Math.max(.5,Math.ceil(m.mp.pd*13)/10);
+const X=j=>PA3.l+j/xm*pw,Y=v=>PA3.t+ph-v*ph,Z=p=>PA3.t+ph-p/pm*ph,last=cv.length-1;
+let i1=cv.findIndex(p=>p.ohm>p.act),i2=cv.findIndex(p=>p.mt>.04);if(i1<0)i1=last;if(i2<0)i2=last;if(i2<i1)i2=i1;
+x.font="11px 'IBM Plex Sans',system-ui";
+[[0,i1,"Activation","rgba(251,191,36,.07)"],[i1,i2,"Ohmic","rgba(251,113,133,.07)"],[i2,last,"Mass transfer","rgba(167,139,250,.1)"]].forEach(([a,b,t,fl])=>{const x0=X(cv[a].j),x1=X(cv[b].j);x.fillStyle=fl;x.fillRect(x0,PA3.t,x1-x0,ph);if(x1-x0>62){x.fillStyle="rgba(226,232,240,.55)";x.textAlign="center";x.fillText(t,(x0+x1)/2,PA3.t+14)}});
+x.font="12px 'IBM Plex Sans',system-ui";x.strokeStyle="rgba(148,163,184,.14)";x.lineWidth=1;
+for(let q=0;q<=5;q++){const yy=PA3.t+ph*q/5;x.beginPath();x.moveTo(PA3.l,yy);x.lineTo(PA3.l+pw,yy);x.stroke();x.fillStyle="#94a3b8";x.textAlign="right";x.fillText((1-q/5).toFixed(1),PA3.l-6,yy+4);x.textAlign="left";x.fillText((pm*(1-q/5)).toFixed(1),PA3.l+pw+6,yy+4)}
+x.textAlign="center";for(let q=0;q<=5;q++)x.fillText(q,X(q),h-16);x.fillText("Current density (A/m²)",PA3.l+pw/2,h-2);
+x.textAlign="left";[["Voltage (V)","#22d3ee",PA3.l],["Power density (W/m²)","#fbbf24",PA3.l+96]].forEach(([t,c2,xx])=>{x.fillStyle=c2;x.fillText("● "+t,xx,12)});if(pin3){x.fillStyle="#94a3b8";x.fillText("┄ Pinned curve",PA3.l+270,12)}
+const ln=(a,f,col,ds)=>{x.save();x.setLineDash(ds||[]);x.beginPath();a.forEach((p,q)=>q?x.lineTo(...f(p)):x.moveTo(...f(p)));x.strokeStyle=col;x.lineWidth=ds?1.8:2.6;x.shadowColor=ds?"transparent":col;x.shadowBlur=ds?0:10;x.stroke();x.restore()};
+if(pin3){ln(pin3,p=>[X(p.j),Y(p.V)],"#94a3b8",[5,4]);ln(pin3,p=>[X(p.j),Z(p.pd)],"#94a3b8",[5,4])}
+ln(cv,p=>[X(p.j),Y(p.V)],"#22d3ee");ln(cv,p=>[X(p.j),Z(p.pd)],"#fbbf24");
+x.setLineDash([4,4]);x.strokeStyle="rgba(255,255,255,.45)";x.beginPath();x.moveTo(X(m.j),PA3.t);x.lineTo(X(m.j),PA3.t+ph);x.stroke();x.setLineDash([]);
+[Y(m.Vo),Z(m.pd)].forEach(yy=>{x.beginPath();x.arc(X(m.j),yy,5,0,7);x.fillStyle="#fff";x.fill()});
+x.fillStyle="#fbbf24";x.font="17px system-ui";x.textAlign="center";x.fillText("★",X(m.mp.j),Z(m.mp.pd)-7);x.font="12px 'IBM Plex Sans',system-ui";
+if(hv3>=0){const p=cv[hv3],px=X(p.j);x.strokeStyle="rgba(255,255,255,.35)";x.beginPath();x.moveTo(px,PA3.t);x.lineTo(px,PA3.t+ph);x.stroke();
+[[Y(p.V),"#22d3ee"],[Z(p.pd),"#fbbf24"]].forEach(([yy,col])=>{x.beginPath();x.arc(px,yy,4,0,7);x.fillStyle=col;x.fill()});
+const tx=[p.j.toFixed(2)+" A/m²",p.V.toFixed(3)+" V",p.pd.toFixed(3)+" W/m²"],bx=Math.min(px+10,w-104),by=PA3.t+24;
+x.fillStyle="rgba(10,16,32,.94)";x.strokeStyle="rgba(148,163,184,.4)";x.fillRect(bx,by,100,56);x.strokeRect(bx,by,100,56);x.fillStyle="#e2e8f0";x.textAlign="left";tx.forEach((t,q)=>x.fillText(t,bx+8,by+17+q*16))}}
+const cvs=$("cv3");cvs.addEventListener("pointermove",e=>{if(!shown3)return;const r=cvs.getBoundingClientRect(),j=(e.clientX-r.left-PA3.l)/(r.width-PA3.l-PA3.r)*5;hv3=shown3.reduce((b,p,i)=>Math.abs(p.j-j)<Math.abs(shown3[b].j-j)?i:b,0);draw3()});
+cvs.addEventListener("pointerleave",()=>{hv3=-1;draw3()});
+$("pn").onclick=()=>{if(shown3){pin3=shown3.map(p=>({...p}));draw3()}};$("pc").onclick=()=>{pin3=null;draw3()};
+document.querySelectorAll("#mode button").forEach(b=>b.onclick=()=>{const on=b.dataset.m=="x";document.body.classList.toggle("sci",on);document.querySelectorAll("#mode button").forEach(q=>q.setAttribute("aria-pressed",q==b));if(on)setTimeout(()=>$("sp").scrollIntoView({behavior:"smooth",block:"start"}),120)});
+
+let mp2="";for(let q=0;q<6;q++)mp2+=`<circle r="3" cy="${210+q*45}" fill="#fb7185"><animate attributeName="cx" values="262;358" dur="2.6s" begin="${-q*.43}s" repeatCount="indefinite"/></circle>`;$("mpr").innerHTML=mp2;
+
+TR.push([2,"#mini",()=>nm("Next, #: this is","Next: this is")+" a schematic of the same cell, with its reactions and a voltmeter. It updates with the conditions below."],[2,"#cv3",()=>"Hover the curve for exact values. The white dot is where your resistor puts the cell."],[2,"#mode",()=>"Switch to Science for the voltage budget, live equations and assumptions."],[2,"#cg",()=>"Change the conditions here. The note under the curve explains each change."],[3,".s4",()=>"The last slide covers real-world challenges, future scope and sources."]);
+build3();const upd0=upd;upd=function(k){upd0();upd3(k);catUI()};addEventListener("resize",draw3);
+go(0);upd();requestAnimationFrame(tick);
+</script></body></html>
